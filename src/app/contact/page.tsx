@@ -19,7 +19,7 @@ export default function ContactPage() {
         description="Share your project scope, preferred service, and goals using our interactive frontend enquiry preview."
       />
 
-      <ContactSection />
+      <ContactSection bgVariant="light" />
     </PageShell>
   );
 }

@@ -11,7 +11,8 @@ export interface SolutionItem {
     | "Building2"
     | "Bot"
     | "Workflow";
-  accent: "cyan" | "blue" | "purple";
+  image: string;
+  imageAlt: string;
 }
 
 export const SOLUTIONS_DATA: SolutionItem[] = [
@@ -29,7 +30,8 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Optimized asset loading & Core Web Vitals",
     ],
     icon: "Globe",
-    accent: "cyan",
+    image: "/images/solution-websites.jpg",
+    imageAlt: "Modern business website interface displayed on a developer laptop",
   },
   {
     id: "web-applications",
@@ -45,7 +47,8 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Accessible UI component primitives",
     ],
     icon: "AppWindow",
-    accent: "blue",
+    image: "/images/solution-webapps-ui.jpg",
+    imageAlt: "Web application interface and modern software workstation",
   },
   {
     id: "learning-management-systems",
@@ -61,7 +64,8 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Extensible platform architecture",
     ],
     icon: "GraduationCap",
-    accent: "purple",
+    image: "/images/solution-lms-learning.jpg",
+    imageAlt: "Online learner with headphones engaged in digital coursework on a laptop",
   },
   {
     id: "custom-enterprise-software",
@@ -77,7 +81,8 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Scalable relational & document schemas",
     ],
     icon: "Building2",
-    accent: "cyan",
+    image: "/images/solution-enterprise.jpg",
+    imageAlt: "Enterprise software analytics dashboard and operational reporting screen",
   },
   {
     id: "ai-powered-applications",
@@ -93,7 +98,8 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Guardrailed human-in-the-loop controls",
     ],
     icon: "Bot",
-    accent: "purple",
+    image: "/images/solution-ai-chip.jpg",
+    imageAlt: "AI processor chip representing intelligent AI-powered software applications",
   },
   {
     id: "business-automation-systems",
@@ -109,6 +115,7 @@ export const SOLUTIONS_DATA: SolutionItem[] = [
       "Audit-friendly execution visibility",
     ],
     icon: "Workflow",
-    accent: "blue",
+    image: "/images/solution-automation-network.jpg",
+    imageAlt: "Interconnected digital network nodes representing automated business workflows",
   },
 ];

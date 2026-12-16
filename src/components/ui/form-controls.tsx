@@ -9,7 +9,7 @@ const Input = React.forwardRef<
     <input
       type={type}
       className={cn(
-        "flex h-11 w-full rounded-lg border border-[rgba(0,229,255,0.2)] bg-[#0A1020]/90 px-3.5 py-2 text-sm text-white placeholder:text-[#6C778D] transition-colors focus-visible:outline-none focus-visible:border-[#00E5FF] focus-visible:ring-2 focus-visible:ring-[#00E5FF]/20 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-11 w-full rounded-xl border border-[#d2d9e4] bg-[#fbfcff] px-3.5 py-2 text-sm text-[#111729] placeholder:text-[#8690a3] transition-colors focus-visible:outline-none focus-visible:border-[#0062e3] focus-visible:ring-2 focus-visible:ring-[#0062e3]/15 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       ref={ref}
@@ -26,7 +26,7 @@ const Textarea = React.forwardRef<
   return (
     <textarea
       className={cn(
-        "flex min-h-[120px] w-full rounded-lg border border-[rgba(0,229,255,0.2)] bg-[#0A1020]/90 px-3.5 py-2.5 text-sm text-white placeholder:text-[#6C778D] transition-colors focus-visible:outline-none focus-visible:border-[#00E5FF] focus-visible:ring-2 focus-visible:ring-[#00E5FF]/20 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex min-h-[120px] w-full rounded-xl border border-[#d2d9e4] bg-[#fbfcff] px-3.5 py-2.5 text-sm text-[#111729] placeholder:text-[#8690a3] transition-colors focus-visible:outline-none focus-visible:border-[#0062e3] focus-visible:ring-2 focus-visible:ring-[#0062e3]/15 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       ref={ref}
@@ -43,7 +43,7 @@ const Select = React.forwardRef<
   return (
     <select
       className={cn(
-        "flex h-11 w-full rounded-lg border border-[rgba(0,229,255,0.2)] bg-[#0A1020]/90 px-3.5 py-2 text-sm text-white transition-colors focus-visible:outline-none focus-visible:border-[#00E5FF] focus-visible:ring-2 focus-visible:ring-[#00E5FF]/20 disabled:cursor-not-allowed disabled:opacity-50",
+        "flex h-11 w-full rounded-xl border border-[#d2d9e4] bg-[#fbfcff] px-3.5 py-2 text-sm text-[#111729] transition-colors focus-visible:outline-none focus-visible:border-[#0062e3] focus-visible:ring-2 focus-visible:ring-[#0062e3]/15 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       ref={ref}

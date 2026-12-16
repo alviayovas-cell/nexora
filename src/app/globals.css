@@ -1,180 +1,120 @@
 @import "tailwindcss";
 
 :root {
-  --nexora-bg-main: #050510;
-  --nexora-bg-secondary: #0a1020;
-  --nexora-bg-card: #10182a;
-  --nexora-bg-elevated: #141f35;
+  /* Reference-inspired Corporate Tech Design Tokens */
+  --color-background: #fbfcff;
+  --color-tint: #eff3fa;
+  --color-surface: #ffffff;
 
-  --nexora-cyan: #00e5ff;
-  --nexora-blue: #3882f6;
-  --nexora-purple: #885cf6;
+  --color-primary: #0062e3;
+  --color-primary-hover: #0051be;
+  --color-violet: #6c3be8;
+  --color-accent-bg: #dfeafc;
+  --color-accent-fg: #114189;
 
-  --nexora-text-primary: #ffffff;
-  --nexora-text-secondary: #a7b0c0;
-  --nexora-text-muted: #6c778d;
+  --color-navy-900: #111729;
+  --color-navy-700: #27324b;
+  --color-navy-500: #5c6475;
+  --color-navy-200: #d2d9e4;
+  --color-navy-100: #dde3ed;
 
-  --nexora-border: rgba(0, 229, 255, 0.18);
-  --nexora-border-strong: rgba(0, 229, 255, 0.4);
-  --nexora-border-purple: rgba(136, 92, 246, 0.28);
+  --color-footer: #090e1c;
+  --color-footer-text: #d4dae4;
+  --color-footer-muted: #9ca5b8;
 
-  --background: var(--nexora-bg-main);
-  --foreground: var(--nexora-text-primary);
+  --shadow-card: 0 18px 40px -20px rgba(28, 43, 94, 0.25);
+  --shadow-card-hover: 0 24px 48px -18px rgba(0, 98, 227, 0.18);
+  --shadow-header: 0 10px 30px -12px rgba(28, 43, 94, 0.2);
+
+  --radius-card: 0.875rem;
 }
 
 @theme inline {
-  --color-background: var(--nexora-bg-main);
-  --color-secondary-bg: var(--nexora-bg-secondary);
-  --color-card-bg: var(--nexora-bg-card);
-  --color-foreground: var(--nexora-text-primary);
-  --color-muted-foreground: var(--nexora-text-secondary);
-  --color-neon-cyan: var(--nexora-cyan);
-  --color-electric-blue: var(--nexora-blue);
-  --color-neon-purple: var(--nexora-purple);
-
-  --font-sans: var(--font-plus-jakarta), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-navy-900);
+  --color-primary: var(--color-primary);
+  --color-violet: var(--color-violet);
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--nexora-bg-main);
-  color: var(--nexora-text-primary);
+  background-color: var(--color-background);
+  color: var(--color-navy-900);
 }
 
 body {
-  background-color: var(--nexora-bg-main);
-  color: var(--nexora-text-primary);
+  background-color: var(--color-background);
+  color: var(--color-navy-900);
   font-family: var(--font-sans);
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-display {
-  font-family: var(--font-display);
-}
-
 ::selection {
-  background: rgba(0, 229, 255, 0.25);
-  color: #ffffff;
+  background: rgba(0, 98, 227, 0.16);
+  color: #111729;
 }
 
-/* Custom Cyber Neon Scrollbar */
+/* Custom Subtle Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #050510;
+  background: #eff3fa;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(56, 130, 246, 0.35);
+  background: #b8c4d9;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 229, 255, 0.6);
+  background: #0062e3;
 }
 
-/* Reusable Cyber Neon Surface Utilities */
-.cyber-grid-bg {
-  background-image:
-    linear-gradient(to right, rgba(0, 229, 255, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(0, 229, 255, 0.045) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.cyber-glass {
-  background: linear-gradient(
-    145deg,
-    rgba(16, 24, 42, 0.82) 0%,
-    rgba(10, 16, 32, 0.72) 100%
-  );
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  border: 1px solid var(--nexora-border);
-}
-
-.cyber-card {
-  background-color: var(--nexora-bg-card);
-  border: 1px solid var(--nexora-border);
-  transition:
-    border-color 0.28s ease,
-    box-shadow 0.28s ease,
-    transform 0.28s ease;
-}
-
-.cyber-card:hover {
-  border-color: rgba(0, 229, 255, 0.45);
-  box-shadow:
-    0 14px 36px -12px rgba(0, 0, 0, 0.65),
-    0 0 24px -6px rgba(0, 229, 255, 0.16);
-}
-
-.neon-gradient-text {
-  background: linear-gradient(95deg, #00e5ff 0%, #3882f6 52%, #885cf6 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.neon-border-gradient {
+/* Reference-inspired Glow Card Surface */
+.glow-card {
   position: relative;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--color-navy-100);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease;
 }
 
-.neon-border-gradient::before {
+.glow-card:hover {
+  border-color: rgba(0, 98, 227, 0.35);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.glow-card-hairline::before {
   content: "";
   position: absolute;
-  inset: 0;
-  padding: 1px;
-  border-radius: inherit;
-  background: linear-gradient(
-    135deg,
-    rgba(0, 229, 255, 0.45),
-    rgba(56, 130, 246, 0.2),
-    rgba(136, 92, 246, 0.45)
-  );
-  -webkit-mask:
-    linear-gradient(#fff 0 0) content-box,
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #0062e3 0%, #6c3be8 100%);
+  opacity: 0;
+  transition: opacity 0.25s ease;
   pointer-events: none;
 }
 
-@keyframes pulse-glow {
-  0%,
-  100% {
-    opacity: 0.45;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.78;
-    transform: scale(1.04);
-  }
+.glow-card-hairline:hover::before {
+  opacity: 1;
 }
 
-@keyframes float-subtle {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 6s ease-in-out infinite;
-}
-
-.animate-float-subtle {
-  animation: float-subtle 7s ease-in-out infinite;
+.brand-gradient-text {
+  background: linear-gradient(100deg, #0062e3 0%, #6c3be8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }

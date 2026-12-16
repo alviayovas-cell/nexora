@@ -3,23 +3,25 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#00E5FF]/60 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full text-sm font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0062e3]/40 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-[#3882F6] text-white shadow-[0_0_24px_-4px_rgba(56,130,246,0.55)] hover:bg-[#2563EB] hover:shadow-[0_0_28px_-2px_rgba(0,229,255,0.5)] border border-[#00E5FF]/30",
-        neon:
-          "bg-gradient-to-r from-[#00E5FF] via-[#3882F6] to-[#885CF6] text-[#050510] font-bold shadow-[0_0_24px_-4px_rgba(0,229,255,0.55)] hover:brightness-110",
+          "bg-[#0062e3] text-white shadow-sm hover:bg-[#0051be] hover:shadow-md",
+        gradient:
+          "bg-gradient-to-r from-[#0062e3] to-[#6c3be8] text-white shadow-sm hover:brightness-105 hover:shadow-md",
         outline:
-          "border border-[rgba(0,229,255,0.3)] bg-[#10182A]/70 text-white hover:border-[#00E5FF] hover:bg-[#10182A] hover:text-[#00E5FF] hover:shadow-[0_0_20px_-6px_rgba(0,229,255,0.45)]",
+          "border border-[#d2d9e4] bg-white text-[#111729] hover:border-[#0062e3] hover:text-[#0062e3]",
+        darkOutline:
+          "border border-white/20 bg-white/10 text-white hover:bg-white hover:text-[#111729]",
         ghost:
-          "text-[#A7B0C0] hover:text-[#00E5FF] hover:bg-[#10182A]/60",
+          "text-[#27324b] hover:text-[#0062e3] hover:bg-[#eff3fa]",
       },
       size: {
-        default: "h-11 px-5 py-2.5",
-        sm: "h-9 px-3.5 text-xs",
-        lg: "h-12 px-7 text-base",
+        default: "px-6 py-3",
+        sm: "px-4 py-2 text-xs",
+        lg: "px-7 py-3.5 text-sm sm:text-base",
         icon: "h-10 w-10",
       },
     },

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Compass, Code2, ShieldCheck, Rocket } from "lucide-react";
 import { PageHero, SectionHeader } from "@/components/ui/section-header";
 import { PageShell, Reveal } from "@/components/ui/motion";
+import { GlowCard } from "@/components/ui/glow-card";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { Button } from "@/components/ui/button";
 
@@ -53,45 +54,46 @@ export default function ServicesPage() {
         description="From custom software products and dependable IT consulting to technical innovation events and Generative AI solutions."
       />
 
-      <ServicesSection showDetailed />
+      <ServicesSection showDetailed bgVariant="light" />
 
-      {/* Engagement & Delivery Process */}
-      <section className="bg-[#0A1020] py-20 lg:py-24 border-t border-[rgba(0,229,255,0.12)]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      {/* Delivery Process Section */}
+      <section className="bg-[#eff3fa] py-16 sm:py-24 border-t border-[#dde3ed]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <Reveal>
             <SectionHeader
               eyebrow="How We Deliver"
               title="Structured Engineering"
               highlight="Execution."
-              badgeVariant="blue"
               description="Every engagement follows a clear, collaborative path from initial architecture to production verification."
             />
           </Reveal>
 
-          <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {workflowSteps.map((item, idx) => (
-              <Reveal key={item.step} delay={idx * 0.08}>
-                <div className="cyber-card rounded-2xl p-6 h-full space-y-4">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-xs font-bold text-[#00E5FF]">
-                      PHASE {item.step}
-                    </span>
-                    <div className="h-9 w-9 rounded-lg bg-[#050510] border border-[rgba(0,229,255,0.22)] flex items-center justify-center text-[#00E5FF]">
-                      <item.icon className="w-4 h-4" />
+              <Reveal key={item.step} delay={idx * 0.06}>
+                <GlowCard className="p-6 h-full">
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between">
+                      <span className="text-sm font-bold text-[#0062e3]">
+                        PHASE {item.step}
+                      </span>
+                      <div className="h-9 w-9 rounded-xl bg-[#dfeafc] text-[#0062e3] flex items-center justify-center">
+                        <item.icon className="w-4 h-4" />
+                      </div>
                     </div>
+                    <h3 className="text-lg font-bold text-[#111729]">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-[#5c6475] leading-relaxed">
+                      {item.description}
+                    </p>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-white">
-                    {item.title}
-                  </h3>
-                  <p className="text-sm text-[#A7B0C0] leading-relaxed">
-                    {item.description}
-                  </p>
-                </div>
+                </GlowCard>
               </Reveal>
             ))}
           </div>
 
-          <div className="mt-12 text-center">
+          <div className="mt-10 text-center">
             <Link href="/contact">
               <Button variant="primary" size="lg">
                 <span>Request a Service Consultation</span>

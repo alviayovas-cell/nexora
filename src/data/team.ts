@@ -4,11 +4,12 @@ export interface TeamMember {
   designation: string;
   initials: string;
   accent: "cyan" | "blue" | "purple";
-  photo?: string;
+  photo: string;
 }
 
 // STRICT REQUIREMENT: ONLY THREE TEAM MEMBERS ALLOWED.
-// Exact spelling preserved; no invented biographies, qualifications, or social links.
+// Exact spelling preserved; original portraits retrieved from https://www.next-genlearners.com/.
+// No invented biographies, qualifications, or social links.
 export const TEAM_DATA: TeamMember[] = [
   {
     id: "anesh-kumar",
@@ -16,6 +17,7 @@ export const TEAM_DATA: TeamMember[] = [
     designation: "Founder & CEO",
     initials: "AK",
     accent: "cyan",
+    photo: "/images/team/anesh-kumar.jpg",
   },
   {
     id: "tharun-e",
@@ -23,6 +25,7 @@ export const TEAM_DATA: TeamMember[] = [
     designation: "Co-Founder & CTO",
     initials: "TE",
     accent: "blue",
+    photo: "/images/team/tharun-e.jpg",
   },
   {
     id: "shrujana-g",
@@ -30,5 +33,6 @@ export const TEAM_DATA: TeamMember[] = [
     designation: "Chief Academic Officer",
     initials: "SG",
     accent: "purple",
+    photo: "/images/team/shrujana-g.jpg",
   },
 ];

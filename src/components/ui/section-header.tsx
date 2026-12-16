@@ -1,5 +1,4 @@
 import React from "react";
-import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 
 interface SectionHeaderProps {
@@ -8,7 +7,6 @@ interface SectionHeaderProps {
   highlight?: string;
   description?: string;
   align?: "left" | "center";
-  badgeVariant?: "cyan" | "blue" | "purple";
   className?: string;
 }
 
@@ -18,30 +16,27 @@ export function SectionHeader({
   highlight,
   description,
   align = "center",
-  badgeVariant = "cyan",
   className,
 }: SectionHeaderProps) {
   return (
     <div
       className={cn(
-        "space-y-4",
-        align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-2xl text-left",
+        "space-y-3",
+        align === "center" ? "mx-auto max-w-2xl text-center" : "max-w-2xl text-left",
         className
       )}
     >
       {eyebrow && (
-        <div className={cn(align === "center" && "flex justify-center")}>
-          <Badge variant={badgeVariant} className="font-mono uppercase tracking-widest text-[11px]">
-            {eyebrow}
-          </Badge>
-        </div>
+        <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.12em] text-[#0062e3]">
+          {eyebrow}
+        </p>
       )}
-      <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.65rem] font-bold tracking-tight text-white leading-[1.15]">
+      <h2 className="text-3xl sm:text-4xl font-extrabold tracking-[-0.025em] text-[#111729] leading-[1.15]">
         {title}{" "}
-        {highlight && <span className="neon-gradient-text">{highlight}</span>}
+        {highlight && <span className="brand-gradient-text">{highlight}</span>}
       </h2>
       {description && (
-        <p className="text-base sm:text-lg text-[#A7B0C0] leading-relaxed">
+        <p className="text-base sm:text-lg text-[#5c6475] leading-relaxed">
           {description}
         </p>
       )}
@@ -63,22 +58,16 @@ export function PageHero({
   description,
 }: PageHeroProps) {
   return (
-    <section className="relative overflow-hidden bg-[#050510] pt-16 pb-16 sm:pt-20 sm:pb-20 border-b border-[rgba(0,229,255,0.14)]">
-      <div className="cyber-grid-bg absolute inset-0 opacity-70" />
-      <div className="pointer-events-none absolute -top-24 left-1/2 -translate-x-1/2 h-72 w-[36rem] rounded-full bg-[#3882F6]/15 blur-[110px]" />
-      <div className="pointer-events-none absolute -bottom-24 right-10 h-60 w-60 rounded-full bg-[#885CF6]/15 blur-[100px]" />
-
-      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-5">
-        <div className="flex justify-center">
-          <Badge variant="cyan" className="font-mono uppercase tracking-widest text-[11px]">
-            {eyebrow}
-          </Badge>
-        </div>
-        <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white max-w-4xl mx-auto leading-[1.1]">
+    <section className="relative bg-[#eff3fa] py-14 sm:py-20 border-b border-[#dde3ed]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
+        <span className="inline-flex items-center rounded-full bg-[#dfeafc] px-3.5 py-1 text-xs font-bold uppercase tracking-[0.1em] text-[#114189]">
+          {eyebrow}
+        </span>
+        <h1 className="text-3xl sm:text-5xl font-extrabold tracking-[-0.025em] text-[#111729] max-w-3xl mx-auto leading-[1.1]">
           {title}{" "}
-          {highlight && <span className="neon-gradient-text">{highlight}</span>}
+          {highlight && <span className="brand-gradient-text">{highlight}</span>}
         </h1>
-        <p className="text-base sm:text-lg text-[#A7B0C0] max-w-2xl mx-auto leading-relaxed">
+        <p className="text-base sm:text-lg text-[#5c6475] max-w-2xl mx-auto leading-relaxed">
           {description}
         </p>
       </div>

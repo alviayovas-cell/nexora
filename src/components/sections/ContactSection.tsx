@@ -15,9 +15,11 @@ import {
 import { SITE_CONFIG } from "@/data/site";
 import { Reveal } from "@/components/ui/motion";
 import { SectionHeader } from "@/components/ui/section-header";
+import { GlowCard } from "@/components/ui/glow-card";
 import { Button } from "@/components/ui/button";
 import { Input, Textarea, Select } from "@/components/ui/form-controls";
 import { Badge } from "@/components/ui/badge";
+import { cn } from "@/lib/utils";
 
 interface FormValues {
   fullName: string;
@@ -64,20 +66,17 @@ const INITIAL_FORM: FormValues = {
 
 function ContactFormInner() {
   const searchParams = useSearchParams();
-  const prefilledParam = searchParams.get("service") ?? "";
-  const matchedService =
-    SERVICE_OPTIONS.find(
-      (opt) => opt.toLowerCase() === prefilledParam.toLowerCase()
-    ) ?? "";
+  const prefilledParam = searchParams.get("service");
+  const matchedInitialService = prefilledParam
+    ? SERVICE_OPTIONS.find(
+        (opt) => opt.toLowerCase() === prefilledParam.toLowerCase()
+      ) ?? ""
+    : "";
 
-  return <ContactFormBody key={matchedService || "default"} initialService={matchedService} />;
-}
-
-function ContactFormBody({ initialService }: { initialService: string }) {
-  const [values, setValues] = useState<FormValues>({
+  const [values, setValues] = useState<FormValues>(() => ({
     ...INITIAL_FORM,
-    serviceRequired: initialService,
-  });
+    serviceRequired: matchedInitialService,
+  }));
   const [errors, setErrors] = useState<FormErrors>({});
   const [submittedPreview, setSubmittedPreview] = useState<FormValues | null>(
     null
@@ -87,7 +86,8 @@ function ContactFormBody({ initialService }: { initialService: string }) {
     const nextErrors: FormErrors = {};
 
     if (!data.fullName.trim() || data.fullName.trim().length < 2) {
-      nextErrors.fullName = "Please enter your full name (at least 2 characters).";
+      nextErrors.fullName =
+        "Please enter your full name (at least 2 characters).";
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -97,7 +97,8 @@ function ContactFormBody({ initialService }: { initialService: string }) {
 
     const phoneDigits = data.phone.replace(/[^\d]/g, "");
     if (!data.phone.trim() || phoneDigits.length < 7) {
-      nextErrors.phone = "Please enter a valid phone number (at least 7 digits).";
+      nextErrors.phone =
+        "Please enter a valid phone number (at least 7 digits).";
     }
 
     if (!data.companyName.trim()) {
@@ -138,7 +139,6 @@ function ContactFormBody({ initialService }: { initialService: string }) {
       return;
     }
 
-    // Frontend-only demonstration state: no backend API or email transmission.
     setErrors({});
     setSubmittedPreview(values);
   };
@@ -150,55 +150,55 @@ function ContactFormBody({ initialService }: { initialService: string }) {
   };
 
   return (
-    <div className="cyber-glass neon-border-gradient rounded-2xl p-6 sm:p-8 lg:p-10">
+    <GlowCard className="p-6 sm:p-8 lg:p-10">
       {submittedPreview ? (
-        <div className="space-y-6 py-4">
-          <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#00E5FF]/15 border border-[#00E5FF]/40 text-[#00E5FF]">
+        <div className="space-y-6 py-2">
+          <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[#dfeafc] text-[#0062e3]">
             <CheckCircle2 className="w-7 h-7" />
           </div>
 
           <div className="space-y-2">
-            <Badge variant="cyan" className="font-mono uppercase text-[11px]">
+            <Badge variant="primary" className="uppercase text-[11px]">
               Frontend Demonstration Preview
             </Badge>
-            <h3 className="font-display text-2xl font-bold text-white">
+            <h3 className="text-2xl font-bold text-[#111729]">
               Enquiry Validated Locally
             </h3>
-            <p className="text-sm text-[#A7B0C0] leading-relaxed">
+            <p className="text-sm text-[#5c6475] leading-relaxed">
               This is a frontend-only demonstration state. Your form passed all
               client-side validation checks, and no enquiry has been transmitted
               to a backend server or email service yet.
             </p>
           </div>
 
-          <div className="rounded-xl bg-[#050510]/85 border border-[rgba(0,229,255,0.18)] p-5 space-y-2.5 text-sm">
-            <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-2">
-              <span className="text-[#6C778D]">Full Name</span>
-              <span className="text-white font-medium text-right">
+          <div className="rounded-xl bg-[#eff3fa] border border-[#dde3ed] p-5 space-y-2.5 text-sm">
+            <div className="flex justify-between gap-4 border-b border-[#dde3ed] pb-2">
+              <span className="text-[#5c6475]">Full Name</span>
+              <span className="text-[#111729] font-semibold text-right">
                 {submittedPreview.fullName}
               </span>
             </div>
-            <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-2">
-              <span className="text-[#6C778D]">Email</span>
-              <span className="text-white font-medium text-right">
+            <div className="flex justify-between gap-4 border-b border-[#dde3ed] pb-2">
+              <span className="text-[#5c6475]">Email</span>
+              <span className="text-[#111729] font-semibold text-right">
                 {submittedPreview.email}
               </span>
             </div>
-            <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-2">
-              <span className="text-[#6C778D]">Company</span>
-              <span className="text-white font-medium text-right">
+            <div className="flex justify-between gap-4 border-b border-[#dde3ed] pb-2">
+              <span className="text-[#5c6475]">Company</span>
+              <span className="text-[#111729] font-semibold text-right">
                 {submittedPreview.companyName}
               </span>
             </div>
-            <div className="flex justify-between gap-4 border-b border-white/[0.06] pb-2">
-              <span className="text-[#6C778D]">Service</span>
-              <span className="text-[#00E5FF] font-medium text-right">
+            <div className="flex justify-between gap-4 border-b border-[#dde3ed] pb-2">
+              <span className="text-[#5c6475]">Service</span>
+              <span className="text-[#0062e3] font-semibold text-right">
                 {submittedPreview.serviceRequired}
               </span>
             </div>
             <div className="flex justify-between gap-4">
-              <span className="text-[#6C778D]">Budget Range</span>
-              <span className="text-white font-medium text-right">
+              <span className="text-[#5c6475]">Budget Range</span>
+              <span className="text-[#111729] font-semibold text-right">
                 {submittedPreview.projectBudget}
               </span>
             </div>
@@ -211,23 +211,22 @@ function ContactFormBody({ initialService }: { initialService: string }) {
         </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate className="space-y-5">
-          <div className="flex items-center justify-between gap-2 pb-2 border-b border-white/[0.08]">
-            <h3 className="font-display text-xl font-bold text-white">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#dde3ed]">
+            <h3 className="text-xl font-bold text-[#111729]">
               Project Enquiry Form
             </h3>
-            <span className="font-mono text-[11px] uppercase tracking-wider text-[#00E5FF]">
+            <span className="rounded-full bg-[#eff3fa] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#0062e3]">
               Frontend Demo Mode
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {/* Full Name */}
             <div className="space-y-1.5">
               <label
                 htmlFor="fullName"
-                className="block text-xs font-medium text-[#E2E8F0]"
+                className="block text-xs font-semibold text-[#27324b]"
               >
-                Full Name <span className="text-[#00E5FF]">*</span>
+                Full Name <span className="text-[#0062e3]">*</span>
               </label>
               <Input
                 id="fullName"
@@ -237,20 +236,19 @@ function ContactFormBody({ initialService }: { initialService: string }) {
                 aria-invalid={Boolean(errors.fullName)}
               />
               {errors.fullName && (
-                <p className="flex items-center gap-1.5 text-xs text-rose-400">
+                <p className="flex items-center gap-1.5 text-xs text-rose-600">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.fullName}</span>
                 </p>
               )}
             </div>
 
-            {/* Email Address */}
             <div className="space-y-1.5">
               <label
                 htmlFor="email"
-                className="block text-xs font-medium text-[#E2E8F0]"
+                className="block text-xs font-semibold text-[#27324b]"
               >
-                Email Address <span className="text-[#00E5FF]">*</span>
+                Email Address <span className="text-[#0062e3]">*</span>
               </label>
               <Input
                 id="email"
@@ -261,20 +259,19 @@ function ContactFormBody({ initialService }: { initialService: string }) {
                 aria-invalid={Boolean(errors.email)}
               />
               {errors.email && (
-                <p className="flex items-center gap-1.5 text-xs text-rose-400">
+                <p className="flex items-center gap-1.5 text-xs text-rose-600">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.email}</span>
                 </p>
               )}
             </div>
 
-            {/* Phone Number */}
             <div className="space-y-1.5">
               <label
                 htmlFor="phone"
-                className="block text-xs font-medium text-[#E2E8F0]"
+                className="block text-xs font-semibold text-[#27324b]"
               >
-                Phone Number <span className="text-[#00E5FF]">*</span>
+                Phone Number <span className="text-[#0062e3]">*</span>
               </label>
               <Input
                 id="phone"
@@ -285,20 +282,19 @@ function ContactFormBody({ initialService }: { initialService: string }) {
                 aria-invalid={Boolean(errors.phone)}
               />
               {errors.phone && (
-                <p className="flex items-center gap-1.5 text-xs text-rose-400">
+                <p className="flex items-center gap-1.5 text-xs text-rose-600">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.phone}</span>
                 </p>
               )}
             </div>
 
-            {/* Company Name */}
             <div className="space-y-1.5">
               <label
                 htmlFor="companyName"
-                className="block text-xs font-medium text-[#E2E8F0]"
+                className="block text-xs font-semibold text-[#27324b]"
               >
-                Company Name <span className="text-[#00E5FF]">*</span>
+                Company Name <span className="text-[#0062e3]">*</span>
               </label>
               <Input
                 id="companyName"
@@ -308,20 +304,19 @@ function ContactFormBody({ initialService }: { initialService: string }) {
                 aria-invalid={Boolean(errors.companyName)}
               />
               {errors.companyName && (
-                <p className="flex items-center gap-1.5 text-xs text-rose-400">
+                <p className="flex items-center gap-1.5 text-xs text-rose-600">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.companyName}</span>
                 </p>
               )}
             </div>
 
-            {/* Service Required */}
             <div className="space-y-1.5">
               <label
                 htmlFor="serviceRequired"
-                className="block text-xs font-medium text-[#E2E8F0]"
+                className="block text-xs font-semibold text-[#27324b]"
               >
-                Service Required <span className="text-[#00E5FF]">*</span>
+                Service Required <span className="text-[#0062e3]">*</span>
               </label>
               <Select
                 id="serviceRequired"
@@ -339,20 +334,19 @@ function ContactFormBody({ initialService }: { initialService: string }) {
                 ))}
               </Select>
               {errors.serviceRequired && (
-                <p className="flex items-center gap-1.5 text-xs text-rose-400">
+                <p className="flex items-center gap-1.5 text-xs text-rose-600">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.serviceRequired}</span>
                 </p>
               )}
             </div>
 
-            {/* Project Budget */}
             <div className="space-y-1.5">
               <label
                 htmlFor="projectBudget"
-                className="block text-xs font-medium text-[#E2E8F0]"
+                className="block text-xs font-semibold text-[#27324b]"
               >
-                Project Budget <span className="text-[#00E5FF]">*</span>
+                Project Budget <span className="text-[#0062e3]">*</span>
               </label>
               <Select
                 id="projectBudget"
@@ -368,7 +362,7 @@ function ContactFormBody({ initialService }: { initialService: string }) {
                 ))}
               </Select>
               {errors.projectBudget && (
-                <p className="flex items-center gap-1.5 text-xs text-rose-400">
+                <p className="flex items-center gap-1.5 text-xs text-rose-600">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>{errors.projectBudget}</span>
                 </p>
@@ -376,13 +370,12 @@ function ContactFormBody({ initialService }: { initialService: string }) {
             </div>
           </div>
 
-          {/* Project Description */}
           <div className="space-y-1.5">
             <label
               htmlFor="projectDescription"
-              className="block text-xs font-medium text-[#E2E8F0]"
+              className="block text-xs font-semibold text-[#27324b]"
             >
-              Project Description <span className="text-[#00E5FF]">*</span>
+              Project Description <span className="text-[#0062e3]">*</span>
             </label>
             <Textarea
               id="projectDescription"
@@ -394,7 +387,7 @@ function ContactFormBody({ initialService }: { initialService: string }) {
               aria-invalid={Boolean(errors.projectDescription)}
             />
             {errors.projectDescription && (
-              <p className="flex items-center gap-1.5 text-xs text-rose-400">
+              <p className="flex items-center gap-1.5 text-xs text-rose-600">
                 <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                 <span>{errors.projectDescription}</span>
               </p>
@@ -406,22 +399,33 @@ function ContactFormBody({ initialService }: { initialService: string }) {
               <Send className="w-4 h-4" />
               <span>Send Enquiry</span>
             </Button>
-            <p className="text-[11px] text-[#6C778D]">
+            <p className="text-xs text-[#5c6475]">
               Frontend preview form — backend submission connected post-approval.
             </p>
           </div>
         </form>
       )}
-    </div>
+    </GlowCard>
   );
 }
 
-export function ContactSection() {
+export function ContactSection({
+  bgVariant = "light",
+}: {
+  bgVariant?: "light" | "tint";
+}) {
   const { referenceContact } = SITE_CONFIG;
 
   return (
-    <section className="relative bg-[#050510] py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <section
+      className={cn(
+        "py-16 sm:py-24",
+        bgVariant === "tint"
+          ? "bg-[#eff3fa] border-y border-[#dde3ed]"
+          : "bg-[#fbfcff]"
+      )}
+    >
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <Reveal>
           <SectionHeader
             eyebrow="Contact NEXORA"
@@ -431,91 +435,94 @@ export function ContactSection() {
           />
         </Reveal>
 
-        <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           {/* Left: Reference Contact Information */}
-          <Reveal className="lg:col-span-5 space-y-6">
-            <div className="cyber-card rounded-2xl p-6 sm:p-8 space-y-6">
+          <Reveal className="lg:col-span-5">
+            <GlowCard className="p-6 sm:p-8 space-y-6">
               <div className="space-y-2">
-                <Badge variant="purple" className="font-mono text-[10px] uppercase">
+                <Badge variant="violet" className="uppercase text-[10px]">
                   Configurable Reference Info
                 </Badge>
-                <h3 className="font-display text-xl font-bold text-white">
+                <h3 className="text-xl font-bold text-[#111729]">
                   Associated Platform Reference Details
                 </h3>
-                <p className="text-xs text-[#A7B0C0] leading-relaxed">
+                <p className="text-xs text-[#5c6475] leading-relaxed">
                   These details originate from the associated NextGen Learners
                   platform and are marked for official NEXORA corporate
                   verification before production launch.
                 </p>
               </div>
 
-              <div className="space-y-4">
-                <div className="flex items-start gap-3.5 rounded-xl bg-[#0A1020] border border-[rgba(0,229,255,0.16)] p-4">
-                  <div className="h-10 w-10 rounded-lg bg-[#00E5FF]/10 border border-[#00E5FF]/30 flex items-center justify-center text-[#00E5FF] shrink-0">
+              <div className="space-y-3.5">
+                <div className="flex items-start gap-3.5 rounded-xl bg-[#fbfcff] border border-[#dde3ed] p-4">
+                  <div className="h-10 w-10 rounded-xl bg-[#dfeafc] text-[#0062e3] flex items-center justify-center shrink-0">
                     <Phone className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#6C778D]">
-                      Reference Phone
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#5c6475]">
+                      Phone
                     </p>
-                    <p className="text-sm font-semibold text-white mt-0.5">
+                    <a
+                      href={`tel:${referenceContact.phone}`}
+                      className="text-sm font-bold text-[#111729] hover:text-[#0062e3] transition-colors mt-0.5 inline-block"
+                    >
                       {referenceContact.phone}
-                    </p>
+                    </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 rounded-xl bg-[#0A1020] border border-[rgba(0,229,255,0.16)] p-4">
-                  <div className="h-10 w-10 rounded-lg bg-[#3882F6]/12 border border-[#3882F6]/35 flex items-center justify-center text-[#60A5FA] shrink-0">
+                <div className="flex items-start gap-3.5 rounded-xl bg-[#fbfcff] border border-[#dde3ed] p-4">
+                  <div className="h-10 w-10 rounded-xl bg-[#dfeafc] text-[#0062e3] flex items-center justify-center shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#6C778D]">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#5c6475]">
                       Reference Email
                     </p>
                     <a
                       href={`mailto:${referenceContact.email}`}
-                      className="text-sm font-semibold text-white hover:text-[#00E5FF] transition-colors mt-0.5 inline-block"
+                      className="text-sm font-bold text-[#111729] hover:text-[#0062e3] transition-colors mt-0.5 inline-block"
                     >
                       {referenceContact.email}
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-start gap-3.5 rounded-xl bg-[#0A1020] border border-[rgba(0,229,255,0.16)] p-4">
-                  <div className="h-10 w-10 rounded-lg bg-[#885CF6]/12 border border-[#885CF6]/35 flex items-center justify-center text-[#A78BFA] shrink-0">
+                <div className="flex items-start gap-3.5 rounded-xl bg-[#fbfcff] border border-[#dde3ed] p-4">
+                  <div className="h-10 w-10 rounded-xl bg-[#6c3be8]/10 text-[#6c3be8] flex items-center justify-center shrink-0">
                     <MapPin className="w-4 h-4" />
                   </div>
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#6C778D]">
+                    <p className="font-mono text-[11px] uppercase tracking-wider text-[#5c6475]">
                       Reference Location
                     </p>
-                    <p className="text-sm font-semibold text-white mt-0.5">
+                    <p className="text-sm font-bold text-[#111729] mt-0.5">
                       {referenceContact.location}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="rounded-xl bg-[#050510] border border-[rgba(136,92,246,0.28)] p-4 flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#A78BFA] shrink-0 mt-0.5" />
-                <p className="text-xs text-[#A7B0C0] leading-relaxed">
+              <div className="rounded-xl bg-[#eff3fa] border border-[#dde3ed] p-4 flex items-start gap-3">
+                <Info className="w-4 h-4 text-[#0062e3] shrink-0 mt-0.5" />
+                <p className="text-xs text-[#5c6475] leading-relaxed">
                   Status:{" "}
-                  <span className="text-white font-medium">
+                  <span className="text-[#111729] font-semibold">
                     {referenceContact.sourceLabel}
                   </span>
                   . Update values in{" "}
-                  <code className="text-[#00E5FF]">src/data/site.ts</code> when
-                  NEXORA corporate channels are finalized.
+                  <code className="text-[#0062e3] font-mono">src/data/site.ts</code>{" "}
+                  when NEXORA corporate channels are finalized.
                 </p>
               </div>
-            </div>
+            </GlowCard>
           </Reveal>
 
           {/* Right: Enquiry Form */}
-          <Reveal delay={0.1} className="lg:col-span-7">
+          <Reveal delay={0.08} className="lg:col-span-7">
             <Suspense
               fallback={
-                <div className="cyber-glass rounded-2xl p-8 text-sm text-[#A7B0C0]">
+                <div className="glow-card p-8 text-sm text-[#5c6475]">
                   Loading contact form...
                 </div>
               }

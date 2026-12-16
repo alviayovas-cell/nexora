@@ -5,7 +5,9 @@ export interface ServiceItem {
   description: string;
   activities: string[];
   icon: "Code2" | "ServerCog" | "Sparkles" | "BrainCircuit";
-  accent: "cyan" | "blue" | "purple";
+  accent: "primary" | "violet";
+  image: string;
+  imageAlt: string;
   deliverables: string[];
 }
 
@@ -24,7 +26,9 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Business Automation",
     ],
     icon: "Code2",
-    accent: "cyan",
+    accent: "primary",
+    image: "/images/service-software.jpg",
+    imageAlt: "Software engineer writing clean application code on screen",
     deliverables: [
       "Responsive web platforms with modern UI/UX",
       "Full-stack web applications and admin portals",
@@ -46,7 +50,9 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Digital Transformation",
     ],
     icon: "ServerCog",
-    accent: "blue",
+    accent: "primary",
+    image: "/images/service-it.jpg",
+    imageAlt: "Technology specialist managing dual-system IT infrastructure and software tools",
     deliverables: [
       "Technology roadmaps and architecture advisory",
       "Cross-system API and platform integration",
@@ -67,7 +73,9 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Innovation Programs",
     ],
     icon: "Sparkles",
-    accent: "purple",
+    accent: "violet",
+    image: "/images/service-events.jpg",
+    imageAlt: "Developers and innovators gathered at a technology conference and event",
     deliverables: [
       "End-to-end hackathon & coding event formats",
       "Hands-on technical workshop tracks",
@@ -89,7 +97,9 @@ export const SERVICES_DATA: ServiceItem[] = [
       "Emerging Technology Research",
     ],
     icon: "BrainCircuit",
-    accent: "cyan",
+    accent: "violet",
+    image: "/images/service-ai.jpg",
+    imageAlt: "Artificial intelligence and neural network technology visualization",
     deliverables: [
       "Generative AI copilots and knowledge assistants",
       "LLM API orchestration inside existing products",

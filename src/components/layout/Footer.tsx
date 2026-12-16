@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
 
 export function Footer() {
@@ -9,6 +8,8 @@ export function Footer() {
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     { label: "Services", href: "/services" },
+    { label: "Solutions", href: "/solutions" },
+    { label: "Technologies", href: "/technologies" },
     { label: "Projects", href: "/projects" },
     { label: "Team", href: "/team" },
     { label: "Contact", href: "/contact" },
@@ -17,8 +18,8 @@ export function Footer() {
   const serviceLinks = [
     { label: "Software Development", href: "/services#software-development" },
     { label: "IT Services", href: "/services#it-services" },
-    { label: "AI Solutions", href: "/services#ai-emerging-tech" },
     { label: "Events & Innovation", href: "/services#events-innovation" },
+    { label: "AI & Emerging Technologies", href: "/services#ai-emerging-tech" },
   ];
 
   const renderSocialIcon = (platform: string) => {
@@ -47,60 +48,57 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#050510] border-t border-[rgba(0,229,255,0.18)]">
-      {/* Subtle Top Neon Accent Line */}
-      <div className="h-px w-full bg-gradient-to-r from-transparent via-[#00E5FF]/50 to-transparent" />
-
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 lg:py-16">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
-          {/* Column 1: NEXORA Logo & Short Description */}
-          <div className="space-y-4">
+    <footer className="bg-[#090e1c] text-[#d4dae4]">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          {/* Column 1: NEXORA Brand Card & Description */}
+          <div className="space-y-5">
             <Link
               href="/"
-              className="inline-flex items-center gap-3 group"
+              className="inline-flex items-center gap-3 rounded-2xl bg-white px-3.5 py-2.5 shadow-sm transition-transform hover:scale-[1.02]"
               aria-label="NEXORA Home"
             >
-              <div className="h-14 w-14 overflow-hidden rounded-xl border border-[rgba(0,229,255,0.24)] bg-black/85 p-0.5 shadow-[0_0_20px_-6px_rgba(0,229,255,0.35)]">
+              <div className="h-11 w-11 overflow-hidden rounded-lg bg-white p-0.5">
                 <Image
-                  src="/logo/nexora-logo.jpg"
+                  src="/logo/nexora-logo-light.jpg"
                   alt="NEXORA Logo"
-                  width={56}
-                  height={56}
-                  className="h-full w-full object-contain mix-blend-lighten"
+                  width={44}
+                  height={44}
+                  className="h-full w-full object-contain"
                 />
               </div>
-              <div>
-                <span className="block font-display text-xl font-bold tracking-[0.18em] text-white group-hover:text-[#00E5FF] transition-colors">
+              <div className="leading-tight">
+                <span className="block text-base font-extrabold tracking-[0.14em] text-[#111729]">
                   NEXORA
                 </span>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-[#00E5FF]">
-                  Learn • Build • Innovate
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.14em] text-[#5c6475]">
+                  Software &amp; AI
                 </span>
               </div>
             </Link>
-            <p className="text-sm text-[#A7B0C0] leading-relaxed">
+            <p className="text-sm text-[#d4dae4]/90 leading-relaxed max-w-sm">
               NEXORA is a technology-driven software development company
-              engineering scalable digital products, IT solutions, and
-              intelligent AI systems.
+              focused on building innovative digital experiences, scalable
+              software solutions and intelligent technology products.
             </p>
-            <p className="text-xs font-mono uppercase tracking-wider text-[#00E5FF]/90">
+            <p className="font-mono text-xs uppercase tracking-[0.16em] text-[#9ca5b8]">
               {SITE_CONFIG.tagline}
             </p>
           </div>
 
           {/* Column 2: Quick Links */}
-          <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-white mb-4">
-              Quick Links
+          <div className="space-y-4">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9ca5b8]">
+              Navigation
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {quickLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#A7B0C0] hover:text-[#00E5FF] transition-colors inline-flex items-center gap-1.5"
+                    className="text-sm text-[#d4dae4] hover:text-white transition-colors"
                   >
-                    <span>{link.label}</span>
+                    {link.label}
                   </Link>
                 </li>
               ))}
@@ -108,54 +106,56 @@ export function Footer() {
           </div>
 
           {/* Column 3: Services */}
-          <div>
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          <div className="space-y-4">
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9ca5b8]">
               Services
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-3">
               {serviceLinks.map((link) => (
                 <li key={link.label}>
                   <Link
                     href={link.href}
-                    className="text-sm text-[#A7B0C0] hover:text-[#00E5FF] transition-colors inline-flex items-center gap-1.5"
+                    className="text-sm text-[#d4dae4] hover:text-white transition-colors"
                   >
-                    <span>{link.label}</span>
+                    {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Column 4: Learning & Verified Ecosystem Socials */}
+          {/* Column 4: Connect & Ecosystem Channels */}
           <div className="space-y-4">
-            <h3 className="font-display text-sm font-semibold uppercase tracking-wider text-white">
-              Learning
+            <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.2em] text-[#9ca5b8]">
+              Connect
             </h3>
-            <ul className="space-y-2.5">
+            <ul className="space-y-2.5 text-sm text-[#d4dae4]">
               <li>
                 <Link
-                  href="/#learning"
-                  className="text-sm text-[#A7B0C0] hover:text-[#00E5FF] transition-colors"
+                  href="/contact"
+                  className="hover:text-white transition-colors"
                 >
-                  NextGen Learners
+                  Start a Project
                 </Link>
               </li>
               <li>
                 <a
-                  href={SITE_CONFIG.learningPlatform.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-[#00E5FF] hover:text-[#885CF6] transition-colors"
+                  href={`tel:${SITE_CONFIG.referenceContact.phone}`}
+                  className="hover:text-white transition-colors"
                 >
-                  <span>Explore Learning Platform</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" />
+                  {SITE_CONFIG.referenceContact.phone}
                 </a>
+              </li>
+              <li>
+                <span className="text-[#9ca5b8] text-xs block">
+                  {SITE_CONFIG.referenceContact.location}
+                </span>
               </li>
             </ul>
 
-            <div className="pt-2">
-              <p className="text-xs font-medium text-[#A7B0C0] mb-2.5">
-                Associated Ecosystem Channels
+            <div className="pt-2 space-y-2.5">
+              <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-[#9ca5b8]">
+                Social Channels
               </p>
               <div className="flex items-center gap-2.5">
                 {SITE_CONFIG.verifiedSocialLinks.map((social) => (
@@ -166,7 +166,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={social.label}
                     title={social.label}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-[rgba(0,229,255,0.2)] bg-[#10182A] text-[#A7B0C0] hover:border-[#00E5FF] hover:text-[#00E5FF] hover:shadow-[0_0_16px_-4px_rgba(0,229,255,0.45)] transition-all"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-white/5 text-[#d4dae4] hover:border-white/40 hover:bg-white/15 hover:text-white transition-all"
                   >
                     {renderSocialIcon(social.platform)}
                   </a>
@@ -176,12 +176,9 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright Row */}
-        <div className="mt-12 pt-6 border-t border-white/[0.08] flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#A7B0C0]">
+        <div className="mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-xs text-[#9ca5b8]">
           <p>{SITE_CONFIG.copyright}</p>
-          <p className="text-[#6C778D]">
-            NEXORA — Software Development, IT Services &amp; AI Engineering
-          </p>
+          <p>NEXORA — Software Development, IT Services &amp; AI Engineering</p>
         </div>
       </div>
     </footer>

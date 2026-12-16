@@ -15,14 +15,14 @@ export function Reveal({
   children,
   className,
   delay = 0,
-  yOffset = 22,
+  yOffset = 18,
 }: RevealProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: yOffset }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.15 }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, amount: 0.12 }}
+      transition={{ duration: 0.5, delay, ease: [0.22, 1, 0.36, 1] }}
       className={cn(className)}
     >
       {children}
@@ -38,10 +38,10 @@ interface PageTransitionProps {
 export function PageShell({ children, className }: PageTransitionProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 12 }}
+      initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.4, ease: "easeOut" }}
-      className={cn("pt-20", className)}
+      transition={{ duration: 0.35, ease: "easeOut" }}
+      className={cn(className)}
     >
       {children}
     </motion.div>

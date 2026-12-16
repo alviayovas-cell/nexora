@@ -28,7 +28,7 @@ export const SITE_CONFIG = {
   referenceContact: {
     isVerifiedForNexora: false,
     sourceLabel: "Reference Contact (Associated Platform — Verify Before Publication)",
-    phone: "+91 93604 56546",
+    phone: "9080805054",
     email: "info@nextgenlearners.in",
     location: "Pallavaram, Chennai, Tamil Nadu",
   },
@@ -60,7 +60,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Technologies", href: "/technologies" },
   { label: "Projects", href: "/projects" },
   { label: "Team", href: "/team" },
-  { label: "Learning", href: "/#learning" },
   { label: "Contact", href: "/contact" },
 ];
 
