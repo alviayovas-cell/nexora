@@ -9,7 +9,6 @@ import {
   Send,
   CheckCircle2,
   AlertCircle,
-  Info,
   RotateCcw,
 } from "lucide-react";
 import { SITE_CONFIG } from "@/data/site";
@@ -501,19 +500,6 @@ export function ContactSection({
                     </p>
                   </div>
                 </div>
-              </div>
-
-              <div className="rounded-xl bg-[#eff3fa] border border-[#dde3ed] p-4 flex items-start gap-3">
-                <Info className="w-4 h-4 text-[#0062e3] shrink-0 mt-0.5" />
-                <p className="text-xs text-[#5c6475] leading-relaxed">
-                  Status:{" "}
-                  <span className="text-[#111729] font-semibold">
-                    {referenceContact.sourceLabel}
-                  </span>
-                  . Update values in{" "}
-                  <code className="text-[#0062e3] font-mono">src/data/site.ts</code>{" "}
-                  when NEXORA corporate channels are finalized.
-                </p>
               </div>
             </GlowCard>
           </Reveal>

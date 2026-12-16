@@ -139,21 +139,21 @@ export function HeroAssistantChat() {
   return (
     <div className="flex flex-col h-[410px] sm:h-[430px] w-full rounded-3xl border border-[#dde3ed] bg-white shadow-[0_18px_40px_-20px_rgba(28,43,94,0.32)] overflow-hidden">
       {/* Chat Header */}
-      <div className="flex items-center justify-between gap-3 px-5 py-4 bg-[#111729] text-white border-b border-[#1e293b]">
-        <div className="flex items-center gap-3">
+      <div className="flex items-center justify-between gap-2.5 px-4 sm:px-5 py-4 bg-[#111729] text-white border-b border-[#1e293b]">
+        <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
           <div className="h-9 w-9 rounded-xl bg-gradient-to-br from-[#0062e3] to-[#6c3be8] flex items-center justify-center shrink-0">
             <Bot className="w-4 h-4 text-white" />
           </div>
-          <div>
-            <p className="text-sm font-bold leading-tight">Innovative</p>
-            <p className="text-[11px] text-[#9ca5b8] flex items-center gap-1.5 mt-0.5">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-              <span>Interactive Project Guide</span>
+          <div className="min-w-0">
+            <p className="text-sm font-bold leading-tight truncate">Innovative</p>
+            <p className="text-[11px] text-[#9ca5b8] flex items-center gap-1.5 mt-0.5 whitespace-nowrap">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shrink-0" />
+              <span className="truncate">Interactive Project Guide</span>
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#93c5fd]">
-          <Sparkles className="w-3 h-3" />
+        <span className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 rounded-full bg-white/10 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[#93c5fd]">
+          <Sparkles className="w-3 h-3 shrink-0" />
           <span>AI Ready</span>
         </span>
       </div>

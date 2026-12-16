@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   tagline: "Engineering Tomorrow's Digital World.",
   description:
     "NEXORA is a technology-driven software development company focused on building innovative digital experiences, scalable software solutions and intelligent technology products. We transform ideas into practical digital solutions through modern engineering and emerging technologies.",
-  url: "https://nexora.tech",
+  url: "https://nexoranextgen.vercel.app",
   learningPlatform: {
     name: "NextGen Learners",
     url: "https://www.next-genlearners.com/",
